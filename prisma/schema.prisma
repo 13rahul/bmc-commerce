@@ -1,0 +1,119 @@
+// BMC commerce schema — inspired by Kuzma02, shaped for Beard Man Company catalogue
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Local default: SQLite (DATABASE_URL="file:./dev.db").
+// Production / plan MySQL: set provider = "mysql" and
+// DATABASE_URL="mysql://bmc:bmc@localhost:3306/bmc_commerce" (see docker-compose.yml).
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String     @id @default(cuid())
+  email     String     @unique
+  password  String?
+  name      String?
+  role      String     @default("user") // user | admin
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  wishlist  Wishlist[]
+  orders    Order[]
+}
+
+model Collection {
+  id       String    @id // e.g. liquid-metal
+  no       String
+  name     String
+  palette  String // JSON array
+  line     String
+  products Product[]
+}
+
+model Product {
+  id          String           @id // e.g. liquid-metal-tee
+  slug        String           @unique
+  sku         String           @unique
+  name        String
+  category    String // streetwear | beard-care | accessories
+  type        String
+  status      String           @default("coming-soon") // draft | coming-soon | available | sold-out | archived
+  concept     Boolean          @default(true)
+  featured    Boolean          @default(false)
+  frontImage  String?
+  backImage   String?
+  alt         String?
+  copy        String?
+  sizeLabel   String? // e.g. 250 ml for grooming
+  collectionId String
+  collection  Collection       @relation(fields: [collectionId], references: [id])
+  variants    ProductVariant[]
+  wishlist    Wishlist[]
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+}
+
+model ProductVariant {
+  id        String      @id @default(cuid())
+  productId String
+  product   Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  name      String // colourway or size name
+  hex       String?
+  image     String?
+  ready     Boolean     @default(false)
+  size      String? // S | M | L | XL | One Size
+  price     Int         @default(0) // INR paise
+  stock     Int         @default(0)
+  sku       String?
+  orderItems OrderItem[]
+
+  @@index([productId])
+}
+
+model Wishlist {
+  id        String   @id @default(cuid())
+  userId    String
+  productId String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, productId])
+}
+
+model Order {
+  id              String      @id @default(cuid())
+  userId          String?
+  user            User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  email           String
+  name            String
+  lastname        String      @default("")
+  phone           String
+  address         String
+  apartment       String      @default("")
+  city            String
+  state           String      @default("")
+  postalCode      String
+  country         String      @default("IN")
+  status          String      @default("pending") // pending | paid | packing | shipped | delivered | cancelled
+  total           Int // INR paise
+  orderNotice     String?
+  razorpayOrderId String?
+  razorpayPaymentId String?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  items           OrderItem[]
+}
+
+model OrderItem {
+  id        String         @id @default(cuid())
+  orderId   String
+  order     Order          @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  variantId String
+  variant   ProductVariant @relation(fields: [variantId], references: [id])
+  quantity  Int
+  unitPrice Int
+  name      String // snapshot
+}

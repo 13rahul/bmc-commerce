@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --night: #101612;
+  --forest: #20382c;
+  --paper: #f4f0e6;
+  --signal: #f47721;
+}
+
+html,
+body {
+  background: var(--night);
+  color: var(--paper);
+  min-height: 100%;
+}
+
+a {
+  color: inherit;
+}

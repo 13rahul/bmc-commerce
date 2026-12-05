@@ -1,0 +1,878 @@
+{
+  "collections": {
+    "liquid-metal": {
+      "no": "01",
+      "name": "Liquid Metal",
+      "palette": [
+        "#0f1010",
+        "#c9ccd1",
+        "#5d6168"
+      ],
+      "line": "Fluid chrome, sculptural metal, abstract reflections."
+    },
+    "cosmic-orbit": {
+      "no": "02",
+      "name": "Cosmic Orbit",
+      "palette": [
+        "#0b1424",
+        "#9aa1ab",
+        "#F47721"
+      ],
+      "line": "Planets, orbital systems, celestial geometry."
+    },
+    "elemental-terrain": {
+      "no": "03",
+      "name": "Elemental Terrain",
+      "palette": [
+        "#1b1d1c",
+        "#b9b1a1",
+        "#6c7a62"
+      ],
+      "line": "Mountains, geology, mineral textures, contour lines."
+    },
+    "velocity": {
+      "no": "04",
+      "name": "Velocity",
+      "palette": [
+        "#121212",
+        "#c8202a",
+        "#F47721"
+      ],
+      "line": "Motion, speed, racing-inspired geometry."
+    },
+    "desert-nomad": {
+      "no": "05",
+      "name": "Desert Nomad",
+      "palette": [
+        "#c9a27a",
+        "#9a4a2a",
+        "#2a1d16"
+      ],
+      "line": "Sand formations, sculptural dunes, erosion textures."
+    },
+    "arctic-expedition": {
+      "no": "06",
+      "name": "Arctic Expedition",
+      "palette": [
+        "#eef3f6",
+        "#7fa3c2",
+        "#0e1a2c"
+      ],
+      "line": "Snow, glaciers, ice formations."
+    },
+    "nature-abstract": {
+      "no": "07",
+      "name": "Nature Abstract",
+      "palette": [
+        "#24402f",
+        "#55613f",
+        "#bdb6a6"
+      ],
+      "line": "Organic geometry, foliage, abstract natural forms."
+    },
+    "geometric-mineral": {
+      "no": "08",
+      "name": "Geometric Mineral",
+      "palette": [
+        "#2b2c2e",
+        "#c7c9cc",
+        "#b06a3a"
+      ],
+      "line": "Crystal structures, faceted geometry, metallic-inspired patterns."
+    },
+    "aurora": {
+      "no": "09",
+      "name": "Aurora",
+      "palette": [
+        "#5b2b9c",
+        "#2fd0e0",
+        "#1e3fd8"
+      ],
+      "line": "Atmospheric colour, flowing light, abstract waves."
+    },
+    "the-road-series": {
+      "no": "10",
+      "name": "The Road Series",
+      "palette": [
+        "#111",
+        "#F47721",
+        "#e9e3d6"
+      ],
+      "line": "Travel storytelling, route graphics, technical motion and riding culture."
+    },
+    "grooming": {
+      "no": "G",
+      "name": "The Grooming Ritual",
+      "palette": [
+        "#F47721",
+        "#111",
+        "#efe6d6"
+      ],
+      "line": "Everyday essentials. A different attitude."
+    },
+    "everyday-carry": {
+      "no": "A",
+      "name": "Everyday Carry",
+      "palette": [
+        "#20382C",
+        "#111",
+        "#F4F0E6"
+      ],
+      "line": "Bottles, mugs, caps and travel gear."
+    }
+  },
+  "products": [
+    {
+      "category": "streetwear",
+      "type": "Oversized T-Shirt",
+      "status": "coming-soon",
+      "concept": true,
+      "id": "liquid-metal-tee",
+      "sku": "BMC-LM-001",
+      "name": "Liquid Metal Oversized Tee",
+      "collection": "liquid-metal",
+      "featured": true,
+      "front": "assets/hq/lm-front.webp",
+      "back": "assets/hq/lm-back.webp",
+      "alt": "Black oversized tee with flowing chrome ribbons and a ringed planet",
+      "colourways": [
+        {
+          "name": "Chrome Black",
+          "hex": "#0f1010",
+          "img": "assets/hq/lm-front.webp",
+          "ready": true
+        },
+        {
+          "name": "Bone White",
+          "hex": "#e9e3d6",
+          "img": null,
+          "ready": false
+        },
+        {
+          "name": "Deep Burgundy",
+          "hex": "#4a1420",
+          "img": null,
+          "ready": false
+        }
+      ]
+    },
+    {
+      "category": "streetwear",
+      "type": "Oversized T-Shirt",
+      "status": "coming-soon",
+      "concept": true,
+      "id": "liquid-metal-flow",
+      "sku": "BMC-LM-002",
+      "name": "Liquid Metal Flow Tee",
+      "collection": "liquid-metal",
+      "front": "assets/hq/lmflow.webp",
+      "alt": "Black tee with molten chrome running from shoulder to hem",
+      "colourways": [
+        {
+          "name": "Chrome Black",
+          "hex": "#0f1010",
+          "img": "assets/hq/lmflow.webp",
+          "ready": true
+        }
+      ]
+    },
+    {
+      "category": "streetwear",
+      "type": "Oversized T-Shirt",
+      "status": "coming-soon",
+      "concept": true,
+      "id": "cosmic-drive",
+      "sku": "BMC-CO-001",
+      "name": "Cosmic Drive Oversized Tee",
+      "collection": "cosmic-orbit",
+      "featured": true,
+      "front": "assets/hq/cosmicdrive-f.webp",
+      "back": "assets/hq/cosmicdrive-b.webp",
+      "alt": "Black oversized tee with a lunar surface, orbit lines and faceted sleeves",
+      "colourways": [
+        {
+          "name": "Midnight",
+          "hex": "#0d0d10",
+          "img": "assets/hq/cosmicdrive-f.webp",
+          "ready": true
+        },
+        {
+          "name": "Lunar Grey",
+          "hex": "#8d9096",
+          "img": null,
+          "ready": false
+        }
+      ]
+    },
+    {
+      "category": "streetwear",
+      "type": "Oversized T-Shirt",
+      "status": "coming-soon",
+      "concept": true,
+      "id": "cosmic-orbit-tee",
+      "sku": "BMC-CO-002",
+      "name": "Cosmic Orbit Tee",
+      "collection": "cosmic-orbit",
+      "front": "assets/hq/cosmic-mid.webp",
+      "alt": "Deep navy tee with a moon, target orbit and orange flare",
+      "colourways": [
+        {
+          "name": "Deep Space Navy",
+          "hex": "#141b2c",
+          "img": "assets/hq/cosmic-mid.webp",
+          "ready": true
+        }
+      ]
+    },
+    {
+      "category": "streetwear",
+      "type": "Oversized T-Shirt",
+      "status": "coming-soon",
+      "concept": true,
+      "id": "geometric-mineral",
+      "sku": "BMC-GM-001",
+      "name": "Geometric Mineral Tee",
+      "collection": "geometric-mineral",
+      "featured": true,
+      "front": "assets/hq/mineral-f.webp",
+      "back": "assets/hq/mineral-b.webp",
+      "alt": "Washed graphite tee with quartz crystals, peaks and copper veins",
+      "colourways": [
+        {
+          "name": "Graphite",
+          "hex": "#2b2c2e",
+          "img": "assets/hq/mineral-f.webp",
+          "ready": true
+        },
+        {
+          "name": "Quartz",
+          "hex": "#d9d6d0",
+          "img": null,
+          "ready": false
+        },
+        {
+          "name": "Copper",
+          "hex": "#9a5a32",
+          "img": null,
+          "ready": false
+        }
+      ]
+    },
+    {
+      "category": "streetwear",
+      "type": "Oversized T-Shirt",
+      "status": "coming-soon",
+      "concept": true,
+      "id": "aurora-tee",
+      "sku": "BMC-AU-001",
+      "name": "Aurora Tee",
+      "collection": "aurora",
+      "front": "assets/hq/aurora-art.webp",
+      "artOnly": true,
+      "alt": "Aurora design direction: violet and cyan light in deep space",
+      "colourways": [
+        {
+          "name": "Northern Lights",
+          "hex": "#1fb3a8",
+          "img": null,
+          "ready": false
+        },
+        {
+          "name": "Violet Night",
+          "hex": "#3b1f6e",
+          "img": null,
+          "ready": false
+        },
+        {
+          "name": "Glacier Glow",
+          "hex": "#9fd6f0",
+          "img": null,
+          "ready": false
+        }
+      ]
+    },
+    {
+      "category": "streetwear",
+      "type": "Oversized T-Shirt",
+      "status": "coming-soon",
+      "concept": true,
+      "id": "elemental-terrain",
+      "sku": "BMC-ET-001",
+      "name": "Elemental Terrain Oversized Tee",
+      "collection": "elemental-terrain",
+      "featured": true,
+      "front": "assets/hq/terrain-f.webp",
+      "back": "assets/hq/terrain-b.webp",
+      "alt": "Black tee with silver rock strata, copper veins, a pale moon and contour lines",
+      "colourways": [
+        {
+          "name": "Ember Black",
+          "hex": "#141414",
+          "img": "assets/hq/terrain-ember.webp",
+          "ready": true
+        },
+        {
+          "name": "Glacier White",
+          "hex": "#efeeea",
+          "img": null,
+          "ready": false
+        },
+        {
+          "name": "Sage",
+          "hex": "#5d6650",
+          "img": "assets/hq/terrain-sage.webp",
+          "ready": true
+        },
+        {
+          "name": "Midnight Blue",
+          "hex": "#22314c",
+          "img": "assets/hq/terrain-midnight.webp",
+          "ready": true
+        }
+      ]
+    },
+    {
+      "category": "streetwear",
+      "type": "Oversized T-Shirt",
+      "status": "coming-soon",
+      "concept": true,
+      "id": "elemental-peak",
+      "sku": "BMC-ET-002",
+      "name": "Elemental Peak Tee",
+      "collection": "elemental-terrain",
+      "front": "assets/hq/elemental.webp",
+      "alt": "Stone tee with a snow-capped peak and contour lines across the chest",
+      "colourways": [
+        {
+          "name": "Stone",
+          "hex": "#e6ddcc",
+          "img": "assets/hq/elemental.webp",
+          "ready": true
+        }
+      ]
+    },
+    {
+      "category": "streetwear",
+      "type": "Oversized T-Shirt",
+      "status": "coming-soon",
+      "concept": true,
+      "id": "velocity-tee",
+      "sku": "BMC-VE-001",
+      "name": "Velocity Tee",
+      "collection": "velocity",
+      "front": "assets/hq/velocity.webp",
+      "alt": "Black tee with orange and white speed blades and a checker sleeve",
+      "colourways": [
+        {
+          "name": "Carbon Black",
+          "hex": "#111",
+          "img": "assets/hq/velocity.webp",
+          "ready": true
+        },
+        {
+          "name": "Racing Red",
+          "hex": "#b3202a",
+          "img": null,
+          "ready": false
+        },
+        {
+          "name": "Electric Orange",
+          "hex": "#F47721",
+          "img": null,
+          "ready": false
+        }
+      ]
+    },
+    {
+      "category": "streetwear",
+      "type": "Relaxed Fit T-Shirt",
+      "status": "coming-soon",
+      "concept": true,
+      "id": "racing-tee",
+      "sku": "BMC-VE-002",
+      "name": "Racing Tee",
+      "collection": "velocity",
+      "front": "assets/hq/racing.webp",
+      "pair": true,
+      "alt": "Front and back: black racing tee with checker shoulders and orange piping, and a helmet on the back",
+      "colourways": [
+        {
+          "name": "Carbon Black",
+          "hex": "#111",
+          "img": "assets/hq/racing.webp",
+          "ready": true
+        }
+      ]
+    },
+    {
+      "category": "streetwear",
+      "type": "Oversized T-Shirt",
+      "status": "coming-soon",
+      "concept": true,
+      "id": "desert-nomad",
+      "sku": "BMC-DN-001",
+      "name": "Desert Nomad Tee",
+      "collection": "desert-nomad",
+      "featured": true,
+      "front": "assets/hq/desert.webp",
+      "alt": "Sand tee with sculpted dunes and a copper sun",
+      "colourways": [
+        {
+          "name": "Sandstone",
+          "hex": "#d8c2a0",
+          "img": "assets/hq/desert.webp",
+          "ready": true
+        },
+        {
+          "name": "Burnt Clay",
+          "hex": "#9a4a2a",
+          "img": null,
+          "ready": false
+        },
+        {
+          "name": "Dune Black",
+          "hex": "#1d1915",
+          "img": null,
+          "ready": false
+        }
+      ]
+    },
+    {
+      "category": "streetwear",
+      "type": "Relaxed Fit T-Shirt",
+      "status": "coming-soon",
+      "concept": true,
+      "id": "dune-rider",
+      "sku": "BMC-DN-002",
+      "name": "Dune Rider Tee",
+      "collection": "desert-nomad",
+      "front": "assets/hq/dunes.webp",
+      "pair": true,
+      "alt": "Front and back: sand tee with orange dunes at the hem, and a rider cresting a dune on the back",
+      "colourways": [
+        {
+          "name": "Sandstone",
+          "hex": "#cdb08a",
+          "img": "assets/hq/dunes.webp",
+          "ready": true
+        }
+      ]
+    },
+    {
+      "category": "streetwear",
+      "type": "Oversized T-Shirt",
+      "status": "coming-soon",
+      "concept": true,
+      "id": "arctic-expedition",
+      "sku": "BMC-AE-001",
+      "name": "Arctic Expedition Tee",
+      "collection": "arctic-expedition",
+      "featured": true,
+      "front": "assets/hq/arctic.webp",
+      "alt": "Ice white and navy tee with a glacier face and an orange zip detail",
+      "colourways": [
+        {
+          "name": "Polar Blue",
+          "hex": "#1e2b45",
+          "img": "assets/hq/arctic.webp",
+          "ready": true
+        },
+        {
+          "name": "Ice White",
+          "hex": "#f1f4f6",
+          "img": null,
+          "ready": false
+        },
+        {
+          "name": "Midnight Black",
+          "hex": "#0e1116",
+          "img": null,
+          "ready": false
+        }
+      ]
+    },
+    {
+      "category": "streetwear",
+      "type": "Relaxed Fit T-Shirt",
+      "status": "coming-soon",
+      "concept": true,
+      "id": "winter-trail",
+      "sku": "BMC-AE-002",
+      "name": "Winter Trail Tee",
+      "collection": "arctic-expedition",
+      "front": "assets/hq/winter.webp",
+      "pair": true,
+      "alt": "Front and back: navy tee with snowy pines, and a rider on a winter road",
+      "colourways": [
+        {
+          "name": "Midnight Navy",
+          "hex": "#1b2540",
+          "img": "assets/hq/winter.webp",
+          "ready": true
+        }
+      ]
+    },
+    {
+      "category": "streetwear",
+      "type": "Oversized T-Shirt",
+      "status": "coming-soon",
+      "concept": true,
+      "id": "nature-abstract",
+      "sku": "BMC-NA-001",
+      "name": "Nature Abstract Tee",
+      "collection": "nature-abstract",
+      "featured": true,
+      "front": "assets/hq/natural.webp",
+      "pair": true,
+      "alt": "Front and back: stone tee with pine silhouettes and misty ridges, and an orange sun on the back",
+      "colourways": [
+        {
+          "name": "Stone",
+          "hex": "#e6ddcc",
+          "img": "assets/hq/natural.webp",
+          "ready": true
+        },
+        {
+          "name": "Forest",
+          "hex": "#24402f",
+          "img": null,
+          "ready": false
+        },
+        {
+          "name": "Moss",
+          "hex": "#55613f",
+          "img": null,
+          "ready": false
+        }
+      ]
+    },
+    {
+      "category": "streetwear",
+      "type": "Relaxed Fit T-Shirt",
+      "status": "coming-soon",
+      "concept": true,
+      "id": "speedometer",
+      "sku": "BMC-RS-001",
+      "name": "Speedometer: Motion Edition",
+      "collection": "the-road-series",
+      "featured": true,
+      "front": "assets/hq/speedo.webp",
+      "pair": true,
+      "alt": "Front and back: black tee with orange shoulder stripes, and a speedometer dial on the back",
+      "colourways": [
+        {
+          "name": "Carbon Black",
+          "hex": "#111",
+          "img": "assets/hq/speedo.webp",
+          "ready": true
+        }
+      ]
+    },
+    {
+      "category": "streetwear",
+      "type": "Relaxed Fit T-Shirt",
+      "status": "coming-soon",
+      "concept": true,
+      "id": "handlebar",
+      "sku": "BMC-RS-002",
+      "name": "Handlebar: Rider Edition",
+      "collection": "the-road-series",
+      "front": "assets/hq/handlebar.webp",
+      "pair": true,
+      "alt": "Front and back: bone tee with a handlebar across the chest, and a headlamp on the back",
+      "colourways": [
+        {
+          "name": "Bone",
+          "hex": "#e9e3d6",
+          "img": "assets/hq/handlebar.webp",
+          "ready": true
+        }
+      ]
+    },
+    {
+      "category": "streetwear",
+      "type": "Relaxed Fit T-Shirt",
+      "status": "coming-soon",
+      "concept": true,
+      "id": "bangalore-to-ladakh",
+      "sku": "BMC-RS-003",
+      "name": "Bangalore to Ladakh: Expedition Edition",
+      "collection": "the-road-series",
+      "front": "assets/hq/route.webp",
+      "pair": true,
+      "alt": "Front and back: rust tee with contour lines, and a Bangalore to Ladakh route on the back",
+      "routeNote": "Route artwork is illustrative and must be checked against a real map before production.",
+      "colourways": [
+        {
+          "name": "Rust",
+          "hex": "#8e3a22",
+          "img": "assets/hq/route.webp",
+          "ready": true
+        }
+      ]
+    },
+    {
+      "category": "streetwear",
+      "type": "Oversized T-Shirt",
+      "status": "coming-soon",
+      "concept": true,
+      "id": "south-india-circuit",
+      "sku": "BMC-RS-004",
+      "name": "South India Circuit: Explorer Edition",
+      "collection": "the-road-series",
+      "front": null,
+      "alt": "Artwork in development",
+      "colourways": []
+    },
+    {
+      "id": "beard-wash",
+      "sku": "BMC-GR-001",
+      "name": "Daily Beard Wash",
+      "category": "beard-care",
+      "type": "Beard Wash",
+      "collection": "grooming",
+      "status": "coming-soon",
+      "concept": true,
+      "featured": true,
+      "front": "assets/hq/wash.webp",
+      "alt": "Orange pump bottle of Beard Wash with a black pump",
+      "size": "250 ml",
+      "copy": "A cleaner start to your daily ritual.",
+      "h": 1
+    },
+    {
+      "id": "beard-oil",
+      "sku": "BMC-GR-002",
+      "name": "Daily Beard Oil",
+      "category": "beard-care",
+      "type": "Beard Oil",
+      "collection": "grooming",
+      "status": "coming-soon",
+      "concept": true,
+      "featured": true,
+      "front": "assets/hq/oil.webp",
+      "alt": "Amber dropper bottle of Beard Oil with an orange label",
+      "size": "30 ml",
+      "copy": "Your beard’s daily essential.",
+      "h": 0.78
+    },
+    {
+      "id": "beard-balm",
+      "sku": "BMC-GR-003",
+      "name": "Beard Balm",
+      "category": "beard-care",
+      "type": "Beard Balm",
+      "collection": "grooming",
+      "status": "coming-soon",
+      "concept": true,
+      "front": "assets/hq/balm.webp",
+      "alt": "Round black and orange tin of Beard Balm",
+      "size": "50 g",
+      "copy": "Shape your everyday look.",
+      "h": 0.5
+    },
+    {
+      "id": "beard-softener",
+      "sku": "BMC-GR-004",
+      "name": "Beard Softener",
+      "category": "beard-care",
+      "type": "Beard Softener",
+      "collection": "grooming",
+      "status": "coming-soon",
+      "concept": true,
+      "front": "assets/hq/softener.webp",
+      "alt": "Cream squeeze tube of Beard Softener with a black cap",
+      "size": "100 ml",
+      "copy": "Make every day feel smoother.",
+      "h": 0.86
+    },
+    {
+      "id": "styling-wax",
+      "sku": "BMC-GR-005",
+      "name": "Styling Wax",
+      "category": "beard-care",
+      "type": "Styling Wax",
+      "collection": "grooming",
+      "status": "coming-soon",
+      "concept": true,
+      "front": "assets/hq/wax.webp",
+      "alt": "Orange jar of Styling Wax with a black lid",
+      "size": "50 g",
+      "copy": "Style with intention.",
+      "h": 0.42
+    },
+    {
+      "id": "complete-ritual",
+      "sku": "BMC-GR-006",
+      "name": "The Complete Ritual",
+      "category": "beard-care",
+      "type": "Kit",
+      "collection": "grooming",
+      "status": "coming-soon",
+      "concept": true,
+      "featured": true,
+      "front": "assets/hq/ritual-lineup.webp",
+      "scene": true,
+      "alt": "The grooming range in front of an orange presentation box",
+      "copy": "A curated grooming collection in a premium box."
+    },
+    {
+      "id": "everyday-travel-kit",
+      "sku": "BMC-GR-007",
+      "name": "The Everyday Travel Kit",
+      "category": "beard-care",
+      "type": "Kit",
+      "collection": "grooming",
+      "status": "coming-soon",
+      "concept": true,
+      "front": "assets/hq/roll.webp",
+      "alt": "Orange canvas roll pouch with black straps and the B emblem",
+      "copy": "Compact grooming essentials in a reusable pouch."
+    },
+    {
+      "id": "road-kit",
+      "sku": "BMC-GR-008",
+      "name": "The Road Kit",
+      "category": "beard-care",
+      "type": "Kit",
+      "collection": "grooming",
+      "status": "coming-soon",
+      "concept": true,
+      "front": "assets/hq/roadkit.webp",
+      "alt": "Open zip case holding a comb, two bottles, scissors, a brush and a towel",
+      "copy": "A rugged, organized grooming case designed around travel convenience."
+    },
+    {
+      "id": "trail-bottle-black",
+      "sku": "BMC-AC-001",
+      "name": "BMC Trail Bottle: Matte Black",
+      "type": "Water Bottle",
+      "category": "accessories",
+      "collection": "everyday-carry",
+      "status": "coming-soon",
+      "concept": true,
+      "front": "assets/hq/bottle-black.webp",
+      "alt": "Trail Bottle: Matte Black"
+    },
+    {
+      "id": "trail-bottle-forest",
+      "sku": "BMC-AC-002",
+      "name": "BMC Trail Bottle: Forest",
+      "type": "Water Bottle",
+      "category": "accessories",
+      "collection": "everyday-carry",
+      "status": "coming-soon",
+      "concept": true,
+      "front": "assets/hq/bottle-forest.webp",
+      "alt": "Trail Bottle: Forest"
+    },
+    {
+      "id": "trail-bottle-steel",
+      "sku": "BMC-AC-003",
+      "name": "BMC Trail Bottle: Brushed Steel",
+      "type": "Water Bottle",
+      "category": "accessories",
+      "collection": "everyday-carry",
+      "status": "coming-soon",
+      "concept": true,
+      "front": "assets/hq/bottle-steel.webp",
+      "alt": "Trail Bottle: Brushed Steel"
+    },
+    {
+      "id": "thermal-mug-black",
+      "sku": "BMC-AC-004",
+      "name": "BMC Thermal Mug: Black",
+      "type": "Mug",
+      "category": "accessories",
+      "collection": "everyday-carry",
+      "status": "coming-soon",
+      "concept": true,
+      "front": "assets/hq/mug-black.webp",
+      "alt": "Thermal Mug: Black"
+    },
+    {
+      "id": "explorer-mug-ivory",
+      "sku": "BMC-AC-005",
+      "name": "BMC Explorer Mug: Ivory",
+      "type": "Mug",
+      "category": "accessories",
+      "collection": "everyday-carry",
+      "status": "coming-soon",
+      "concept": true,
+      "front": "assets/hq/mug-ivory.webp",
+      "alt": "Explorer Mug: Ivory"
+    },
+    {
+      "id": "terrain-gaiter",
+      "sku": "BMC-AC-006",
+      "name": "BMC Terrain Neck Gaiter",
+      "type": "Neck Gaiter",
+      "category": "accessories",
+      "collection": "everyday-carry",
+      "status": "coming-soon",
+      "concept": true,
+      "front": "assets/hq/gaiter-terrain.webp",
+      "alt": "Terrain Neck Gaiter"
+    },
+    {
+      "id": "midnight-gaiter",
+      "sku": "BMC-AC-007",
+      "name": "BMC Midnight Neck Gaiter",
+      "type": "Neck Gaiter",
+      "category": "accessories",
+      "collection": "everyday-carry",
+      "status": "coming-soon",
+      "concept": true,
+      "front": "assets/hq/gaiter-midnight.webp",
+      "alt": "Midnight Neck Gaiter"
+    },
+    {
+      "id": "racing-gaiter",
+      "sku": "BMC-AC-008",
+      "name": "BMC Racing Neck Gaiter",
+      "type": "Neck Gaiter",
+      "category": "accessories",
+      "collection": "everyday-carry",
+      "status": "coming-soon",
+      "concept": true,
+      "front": "assets/hq/gaiter-racing.webp",
+      "alt": "Racing Neck Gaiter"
+    },
+    {
+      "id": "signature-cap",
+      "sku": "BMC-AC-009",
+      "name": "BMC Signature Cap",
+      "type": "Cap",
+      "category": "accessories",
+      "collection": "everyday-carry",
+      "status": "coming-soon",
+      "concept": true,
+      "front": "assets/hq/cap.webp",
+      "alt": "Signature Cap"
+    },
+    {
+      "id": "canvas-tote",
+      "sku": "BMC-AC-010",
+      "name": "BMC Canvas Tote: Terrain",
+      "type": "Bag",
+      "category": "accessories",
+      "collection": "everyday-carry",
+      "status": "coming-soon",
+      "concept": true,
+      "front": "assets/hq/tote.webp",
+      "alt": "Canvas Tote: Terrain"
+    },
+    {
+      "id": "signature-keychain",
+      "sku": "BMC-AC-011",
+      "name": "BMC Signature Keychain",
+      "type": "Keychain",
+      "category": "accessories",
+      "collection": "everyday-carry",
+      "status": "coming-soon",
+      "concept": true,
+      "front": "assets/hq/keychain.webp",
+      "alt": "Signature Keychain"
+    }
+  ]
+}
