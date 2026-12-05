@@ -5,8 +5,6 @@ const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || '').replace(/\/$/, '');
 
 const nextConfig = {
   ...(basePath ? { basePath } : {}),
-  // Required for Hostinger Node.js publish/runtime
-  output: 'standalone',
   // CORS for /api is handled dynamically in middleware.ts
   images: {
     remotePatterns: [],
