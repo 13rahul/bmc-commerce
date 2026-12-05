@@ -3,11 +3,9 @@ generator client {
   provider = "prisma-client-js"
 }
 
-// Local default: SQLite (DATABASE_URL="file:./dev.db").
-// Production / plan MySQL: set provider = "mysql" and
-// DATABASE_URL="mysql://bmc:bmc@localhost:3306/bmc_commerce" (see docker-compose.yml).
+// Hostinger MySQL (from Node app use 127.0.0.1, not localhost).
 datasource db {
-  provider = "sqlite"
+  provider = "mysql"
   url      = env("DATABASE_URL")
 }
 
