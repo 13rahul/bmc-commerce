@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 3000",
-    "build": "prisma generate && prisma db push && tsx prisma/seed.ts && next build",
+    "build": "prisma generate && prisma db push && tsx prisma/seed.ts && next build && node scripts/copy-prisma-standalone.mjs",
     "start": "next start",
     "lint": "next lint",
     "db:generate": "prisma generate",

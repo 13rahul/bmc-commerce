@@ -5,6 +5,8 @@ const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || '').replace(/\/$/, '');
 
 const nextConfig = {
   ...(basePath ? { basePath } : {}),
+  // Hostinger Next.js always publishes standalone; keep this explicit.
+  output: 'standalone',
   // CORS for /api is handled dynamically in middleware.ts
   images: {
     remotePatterns: [],

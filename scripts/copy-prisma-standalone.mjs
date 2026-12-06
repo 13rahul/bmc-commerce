@@ -22,3 +22,18 @@ for (const name of ['.prisma', '@prisma']) {
   cpSync(from, to, { recursive: true });
   console.log('copied', name, '-> standalone/node_modules');
 }
+
+const staticFrom = join(root, '.next', 'static');
+const staticTo = join(standalone, '.next', 'static');
+if (existsSync(staticFrom)) {
+  mkdirSync(join(standalone, '.next'), { recursive: true });
+  cpSync(staticFrom, staticTo, { recursive: true });
+  console.log('copied .next/static -> standalone');
+}
+
+const publicFrom = join(root, 'public');
+const publicTo = join(standalone, 'public');
+if (existsSync(publicFrom)) {
+  cpSync(publicFrom, publicTo, { recursive: true });
+  console.log('copied public -> standalone');
+}
