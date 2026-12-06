@@ -4,7 +4,7 @@ import { readFileSync } from 'fs';
 import { join } from 'path';
 
 const prisma = new PrismaClient();
-const P = 'http://localhost:8080/assets/hq/';
+const P = process.env.BMC_ASSET_BASE || 'https://beardmancompany.com/assets/hq/';
 
 type Colourway = { name: string; hex: string; img?: string | null; ready?: boolean };
 type CatProduct = {
@@ -110,15 +110,43 @@ async function main() {
     }
   }
 
-  // Demo: make liquid-metal-tee available so cart wiring can be tested
-  await prisma.product.update({
-    where: { id: 'liquid-metal-tee' },
-    data: { status: 'available', concept: false },
-  });
-  await prisma.productVariant.updateMany({
-    where: { productId: 'liquid-metal-tee', name: 'Chrome Black' },
-    data: { price: 249900, stock: 25, ready: true }, // ₹2,499.00
-  });
+  // Demo shop: open featured drops with buyable variants
+  const demoPrices: Record<string, number> = {
+    'liquid-metal-tee': 249900,
+    'cosmic-drive': 249900,
+    'geometric-mineral': 229900,
+    'elemental-terrain': 249900,
+    'desert-nomad': 219900,
+    'arctic-expedition': 249900,
+    'nature-abstract': 219900,
+    speedometer: 199900,
+    'beard-balm': 89900,
+    'beard-oil': 99900,
+  };
+
+  for (const [id, price] of Object.entries(demoPrices)) {
+    const exists = await prisma.product.findUnique({ where: { id } });
+    if (!exists) continue;
+    await prisma.product.update({
+      where: { id },
+      data: { status: 'available', concept: false },
+    });
+    const readyVariant = await prisma.productVariant.findFirst({
+      where: { productId: id, OR: [{ image: { not: null } }, { ready: true }] },
+      orderBy: { name: 'asc' },
+    });
+    if (readyVariant) {
+      await prisma.productVariant.updateMany({
+        where: { productId: id, name: readyVariant.name },
+        data: { price, stock: 25, ready: true },
+      });
+    } else {
+      await prisma.productVariant.updateMany({
+        where: { productId: id },
+        data: { price, stock: 25, ready: true },
+      });
+    }
+  }
 
   const email = process.env.ADMIN_EMAIL || 'admin@beardmancompany.com';
   const password = await bcrypt.hash(process.env.ADMIN_PASSWORD || 'admin123', 10);

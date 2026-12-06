@@ -11,11 +11,42 @@
 
 html,
 body {
-  background: var(--night);
+  background:
+    radial-gradient(ellipse 90% 50% at 10% -10%, rgba(32, 56, 44, 0.55), transparent 50%),
+    var(--night);
   color: var(--paper);
   min-height: 100%;
 }
 
 a {
   color: inherit;
+}
+
+@keyframes store-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.store-reveal {
+  animation: store-rise 0.7s ease-out both;
+}
+
+.store-reveal.delay-1 {
+  animation-delay: 0.12s;
+}
+
+.store-reveal.delay-2 {
+  animation-delay: 0.24s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .store-reveal {
+    animation: none;
+  }
 }

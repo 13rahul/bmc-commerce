@@ -8,7 +8,7 @@ import { join } from 'path';
 import { pathToFileURL } from 'url';
 
 const prisma = new PrismaClient();
-const SITE = process.env.BMC_SITE_ORIGIN || 'http://localhost:8080';
+const SITE = process.env.BMC_SITE_ORIGIN || 'https://beardmancompany.com';
 const ROOT = join(__dirname, '..', '..', 'newbeardmancompany-site', 'site');
 
 function pid(id: string) {
