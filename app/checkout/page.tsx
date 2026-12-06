@@ -3,9 +3,7 @@
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import Script from 'next/script';
-import { StoreHeader } from '@/components/StoreHeader';
-import { StoreFooter } from '@/components/StoreFooter';
-import { CART_KEY, loadCart, saveCart, type CartItem } from '@/lib/cart';
+import { loadCart, saveCart, type CartItem } from '@/lib/cart';
 import { inr, mediaUrl } from '@/lib/media';
 
 declare global {
@@ -130,8 +128,12 @@ export default function CheckoutPage() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <StoreHeader />
       <main className="mx-auto grid w-full max-w-5xl flex-1 gap-10 px-6 py-12 lg:grid-cols-2">
+        <p className="lg:col-span-2">
+          <Link href="/" className="text-sm text-stone hover:text-paper">
+            ← Back to Beard Man Company
+          </Link>
+        </p>
         {razorpayOn && <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />}
         <section>
           <h1 className="font-display text-3xl font-extrabold">Checkout</h1>
@@ -200,7 +202,6 @@ export default function CheckoutPage() {
           </ul>
         </section>
       </main>
-      <StoreFooter />
     </div>
   );
 }

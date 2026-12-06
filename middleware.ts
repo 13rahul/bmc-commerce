@@ -5,8 +5,9 @@ import type { NextRequest } from 'next/server';
 const ALLOWED_ORIGINS = new Set(
   [
     process.env.FRONTEND_ORIGIN || '',
-    ...(process.env.FRONTEND_ORIGINS ||
-      'http://localhost:8080,http://127.0.0.1:8080,https://beardmancompany.com,https://www.beardmancompany.com'
+    ...(
+      process.env.FRONTEND_ORIGINS ||
+      'http://localhost:8080,http://127.0.0.1:8080,https://beardmancompany.com,https://www.beardmancompany.com,https://talented-yellowgreen-clam-77.hostingersite.com'
     ).split(','),
   ]
     .map((s) => s.trim())
@@ -15,7 +16,7 @@ const ALLOWED_ORIGINS = new Set(
 
 function withCors(req: NextRequest, res: NextResponse) {
   const origin = req.headers.get('origin') || '';
-  if (ALLOWED_ORIGINS.has(origin)) {
+  if (ALLOWED_ORIGINS.has(origin) || origin.endsWith('.hostingersite.com')) {
     res.headers.set('Access-Control-Allow-Origin', origin);
     res.headers.set('Access-Control-Allow-Credentials', 'true');
     res.headers.set('Access-Control-Allow-Methods', 'GET,POST,PUT,PATCH,DELETE,OPTIONS');
@@ -47,16 +48,28 @@ const authMiddleware = withAuth(
 );
 
 export default function middleware(req: NextRequest, event: unknown) {
-  if (req.nextUrl.pathname.startsWith('/api')) {
+  const { pathname } = req.nextUrl;
+
+  // Serve the original Beard Man Company static frontend at `/`
+  if (pathname === '/') {
+    return NextResponse.rewrite(new URL('/index.html', req.url));
+  }
+
+  if (pathname.startsWith('/api')) {
     if (req.method === 'OPTIONS') {
       return withCors(req, new NextResponse(null, { status: 204 }));
     }
     return withCors(req, NextResponse.next());
   }
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  return (authMiddleware as any)(req, event);
+
+  if (pathname.startsWith('/admin')) {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    return (authMiddleware as any)(req, event);
+  }
+
+  return NextResponse.next();
 }
 
 export const config = {
-  matcher: ['/admin/:path*', '/api/:path*'],
+  matcher: ['/', '/admin/:path*', '/api/:path*'],
 };
