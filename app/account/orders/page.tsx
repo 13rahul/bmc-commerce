@@ -1,56 +1,66 @@
 import Link from 'next/link';
-import { redirect } from 'next/navigation';
 import prisma from '@/lib/db';
 import { getSession } from '@/lib/auth';
+import { formatDate, inr, shortId } from '@/lib/format';
+import { StatusBadge } from '@/components/StatusBadge';
 
 export const dynamic = 'force-dynamic';
 
-function inr(paise: number) {
-  return `₹${(paise / 100).toFixed(2)}`;
-}
-
 export default async function AccountOrdersPage() {
   const session = await getSession();
-  if (!session?.user?.email) redirect('/login?callbackUrl=/account/orders');
+  const email = session!.user!.email!;
+  const userId = session!.user!.id;
 
   const orders = await prisma.order.findMany({
-    where: {
-      OR: [{ userId: session.user.id }, { email: session.user.email }],
-    },
+    where: { OR: [{ userId }, { email }] },
     include: { items: true },
     orderBy: { createdAt: 'desc' },
   });
 
   return (
-    <main className="mx-auto min-h-screen max-w-3xl px-6 py-12">
-      <div className="flex items-baseline justify-between gap-4">
-        <h1 className="font-display text-3xl font-extrabold">Your orders</h1>
-        <Link href="/checkout" className="text-sm text-stone underline">
-          Checkout
-        </Link>
-      </div>
-      <p className="mt-2 text-sm text-stone">Signed in as {session.user.email}</p>
-      {!orders.length && <p className="mt-8 text-stone">No orders yet.</p>}
-      <ul className="mt-8 space-y-4">
-        {orders.map((o) => (
-          <li key={o.id} className="rounded border border-stone/20 bg-forest/40 p-4">
-            <div className="flex flex-wrap justify-between gap-2">
-              <strong className="text-sm">{o.id}</strong>
-              <span className="text-signal">{inr(o.total)}</span>
-            </div>
-            <p className="mt-1 text-xs uppercase tracking-wider text-stone">
-              {o.status} · {o.createdAt.toISOString().slice(0, 16).replace('T', ' ')}
-            </p>
-            <ul className="mt-3 text-sm text-stone">
-              {o.items.map((i) => (
-                <li key={i.id}>
-                  {i.quantity}× {i.name}
-                </li>
+    <div>
+      <h1 className="font-display text-3xl font-extrabold tracking-wide">Orders</h1>
+      <p className="mt-2 text-sm text-stone">Every order placed with this account or email.</p>
+
+      {!orders.length ? (
+        <div className="mt-8 border border-dashed border-white/15 p-8 text-center">
+          <p className="text-stone">You have not placed any orders yet.</p>
+          <Link href="/" className="mt-4 inline-block text-sm text-signal hover:underline">
+            Start shopping
+          </Link>
+        </div>
+      ) : (
+        <div className="mt-8 overflow-x-auto border border-white/10">
+          <table className="w-full min-w-[640px] text-left text-sm">
+            <thead className="border-b border-white/10 bg-black/20 text-xs uppercase tracking-wider text-stone">
+              <tr>
+                <th className="px-4 py-3">Order</th>
+                <th className="px-4 py-3">Date</th>
+                <th className="px-4 py-3">Items</th>
+                <th className="px-4 py-3">Status</th>
+                <th className="px-4 py-3 text-right">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              {orders.map((o) => (
+                <tr key={o.id} className="border-b border-white/5 hover:bg-white/[0.03]">
+                  <td className="px-4 py-4">
+                    <Link href={`/account/orders/${o.id}`} className="font-semibold hover:text-signal">
+                      #{shortId(o.id)}
+                    </Link>
+                  </td>
+                  <td className="px-4 py-4 text-stone">{formatDate(o.createdAt)}</td>
+                  <td className="px-4 py-4 text-stone">{o.items.length}</td>
+                  <td className="px-4 py-4">
+                    <StatusBadge status={o.status} />
+                  </td>
+                  <td className="px-4 py-4 text-right font-semibold">{inr(o.total)}</td>
+                </tr>
               ))}
-            </ul>
-          </li>
-        ))}
-      </ul>
-    </main>
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
   );
 }

@@ -12,8 +12,8 @@ export default async function AdminUsersPage() {
 
   return (
     <div>
-      <h1 className="font-display text-3xl font-extrabold">Users</h1>
-      <p className="mt-2 text-sm text-stone">Promote admins or create staff accounts.</p>
+      <h1 className="font-display text-3xl font-extrabold tracking-wide">Customers</h1>
+      <p className="mt-2 text-sm text-stone">Registered accounts — promote staff to admin when needed.</p>
       <div className="mt-8">
         <CreateUserForm />
       </div>

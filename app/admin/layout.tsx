@@ -1,22 +1,56 @@
 import Link from 'next/link';
+import { SignOutButton } from '@/components/SignOutButton';
+
+const nav = [
+  { href: '/admin', label: 'Home' },
+  { href: '/admin/orders', label: 'Orders' },
+  { href: '/admin/products', label: 'Products' },
+  { href: '/admin/users', label: 'Customers' },
+];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen">
-      <header className="flex items-center gap-6 border-b border-stone/20 bg-forest/80 px-6 py-4">
-        <Link href="/admin" className="font-display text-sm font-extrabold tracking-wider">
-          BMC ADMIN
-        </Link>
-        <nav className="flex gap-4 text-sm text-stone">
-          <Link href="/admin">Dashboard</Link>
-          <Link href="/admin/products">Products</Link>
-          <Link href="/admin/orders">Orders</Link>
-          <Link href="/admin/users">Users</Link>
-          <Link href="/account/orders">My orders</Link>
-          <Link href={process.env.FRONTEND_ORIGIN || 'http://localhost:8080/'}>View site</Link>
+    <div className="min-h-screen bg-night lg:grid lg:grid-cols-[240px_1fr]">
+      <aside className="border-b border-white/10 bg-black/40 lg:min-h-screen lg:border-b-0 lg:border-r">
+        <div className="px-5 py-5">
+          <Link href="/admin" className="font-display text-sm font-extrabold tracking-wide">
+            BMC ADMIN
+          </Link>
+          <p className="mt-1 text-xs text-stone">Store operations</p>
+        </div>
+        <nav className="flex gap-1 overflow-x-auto px-3 pb-4 lg:flex-col">
+          {nav.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="whitespace-nowrap px-3 py-2 text-sm text-stone hover:bg-white/5 hover:text-paper"
+            >
+              {item.label}
+            </Link>
+          ))}
         </nav>
-      </header>
-      <div className="mx-auto max-w-6xl px-6 py-8">{children}</div>
+        <div className="hidden border-t border-white/10 px-5 py-4 lg:block">
+          <Link href="/" className="block text-sm text-stone hover:text-paper">
+            View storefront
+          </Link>
+          <Link href="/account" className="mt-2 block text-sm text-stone hover:text-paper">
+            Customer account
+          </Link>
+          <div className="mt-3">
+            <SignOutButton />
+          </div>
+        </div>
+      </aside>
+
+      <div>
+        <header className="flex items-center justify-between gap-4 border-b border-white/10 px-4 py-3 sm:px-6 lg:hidden">
+          <Link href="/" className="text-sm text-stone">
+            Storefront
+          </Link>
+          <SignOutButton />
+        </header>
+        <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">{children}</div>
+      </div>
     </div>
   );
 }

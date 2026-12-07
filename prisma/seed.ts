@@ -156,7 +156,20 @@ async function main() {
     update: { password, role: 'admin' },
   });
 
-  console.log(`Seeded ${products.length} products. Admin: ${email}`);
+  const customerEmail = process.env.DEMO_CUSTOMER_EMAIL || 'customer@beardmancompany.com';
+  const customerPassword = await bcrypt.hash(process.env.DEMO_CUSTOMER_PASSWORD || 'Customer8807!', 10);
+  await prisma.user.upsert({
+    where: { email: customerEmail },
+    create: {
+      email: customerEmail,
+      password: customerPassword,
+      name: 'Demo Customer',
+      role: 'user',
+    },
+    update: { password: customerPassword, role: 'user', name: 'Demo Customer' },
+  });
+
+  console.log(`Seeded ${products.length} products. Admin: ${email} · Customer: ${customerEmail}`);
 }
 
 main()
