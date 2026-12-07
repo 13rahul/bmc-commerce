@@ -83,16 +83,26 @@ async function main() {
       },
     });
 
-    await prisma.productVariant.deleteMany({ where: { productId: p.id } });
+    // Never wipe variants that are linked to orders (live DB safe).
+    await prisma.productVariant.deleteMany({
+      where: { productId: p.id, orderItems: { none: {} } },
+    });
 
     const colourways = p.colourways?.length
       ? p.colourways
       : [{ name: 'Default', hex: '#111', img: p.front, ready: !!p.front }];
 
     const sizes = p.category === 'streetwear' ? ['S', 'M', 'L', 'XL'] : ['One Size'];
+    const remaining = await prisma.productVariant.findMany({
+      where: { productId: p.id },
+      select: { name: true, size: true },
+    });
+    const have = new Set(remaining.map((v) => `${v.name}::${v.size || 'One Size'}`));
 
     for (const cw of colourways) {
       for (const size of sizes) {
+        const key = `${cw.name}::${size}`;
+        if (have.has(key)) continue;
         await prisma.productVariant.create({
           data: {
             productId: p.id,
