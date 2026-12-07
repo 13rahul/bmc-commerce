@@ -3,21 +3,24 @@ import prisma from '@/lib/db';
 import { getSession } from '@/lib/auth';
 import { formatDate, inr, shortId } from '@/lib/format';
 import { StatusBadge } from '@/components/StatusBadge';
+import { backfillGuestOrders, customerOrderWhere } from '@/lib/orders-access';
 
 export const dynamic = 'force-dynamic';
 
 export default async function AccountHomePage() {
   const session = await getSession();
-  const email = session!.user!.email!;
+  const email = (session!.user!.email || '').toLowerCase().trim();
   const userId = session!.user!.id;
+  await backfillGuestOrders(userId, email);
+  const where = await customerOrderWhere(userId, email);
 
   const orders = await prisma.order.findMany({
-    where: { OR: [{ userId }, { email }] },
+    where,
     include: { items: true },
     orderBy: { createdAt: 'desc' },
-    take: 5,
   });
 
+  const recent = orders.slice(0, 5);
   const totalSpent = orders
     .filter((o) => !['cancelled', 'pending'].includes(o.status))
     .reduce((s, o) => s + o.total, 0);
@@ -59,7 +62,7 @@ export default async function AccountHomePage() {
         </div>
       ) : (
         <ul className="mt-4 divide-y divide-white/10 border border-white/10">
-          {orders.map((o) => (
+          {recent.map((o) => (
             <li key={o.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-4">
               <div>
                 <Link href={`/account/orders/${o.id}`} className="font-semibold hover:text-signal">

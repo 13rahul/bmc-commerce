@@ -1,5 +1,7 @@
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
 import { SignOutButton } from '@/components/SignOutButton';
+import { getSession } from '@/lib/auth';
 
 const nav = [
   { href: '/admin', label: 'Home' },
@@ -8,7 +10,11 @@ const nav = [
   { href: '/admin/users', label: 'Customers' },
 ];
 
-export default function AdminLayout({ children }: { children: React.ReactNode }) {
+export default async function AdminLayout({ children }: { children: React.ReactNode }) {
+  const session = await getSession();
+  if (!session?.user) redirect('/login?callbackUrl=/admin');
+  if ((session.user as { role?: string }).role !== 'admin') redirect('/account');
+
   return (
     <div className="min-h-screen bg-night lg:grid lg:grid-cols-[240px_1fr]">
       <aside className="border-b border-white/10 bg-black/40 lg:min-h-screen lg:border-b-0 lg:border-r">

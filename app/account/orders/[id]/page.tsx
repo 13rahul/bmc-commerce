@@ -4,6 +4,10 @@ import prisma from '@/lib/db';
 import { getSession } from '@/lib/auth';
 import { formatDate, inr, shortId } from '@/lib/format';
 import { StatusBadge } from '@/components/StatusBadge';
+import { ResumePaymentButton } from '@/components/ResumePaymentButton';
+import { backfillGuestOrders, customerOrderWhere } from '@/lib/orders-access';
+import { mintCheckoutToken } from '@/lib/checkout-token';
+import { razorpayConfigured } from '@/lib/razorpay';
 
 export const dynamic = 'force-dynamic';
 
@@ -12,17 +16,19 @@ type Props = { params: Promise<{ id: string }> };
 export default async function AccountOrderDetailPage({ params }: Props) {
   const { id } = await params;
   const session = await getSession();
-  const email = session!.user!.email!;
+  const email = (session!.user!.email || '').toLowerCase().trim();
   const userId = session!.user!.id;
+  await backfillGuestOrders(userId, email);
+  const where = await customerOrderWhere(userId, email);
 
   const order = await prisma.order.findFirst({
-    where: {
-      id,
-      OR: [{ userId }, { email }],
-    },
+    where: { AND: [{ id }, where] },
     include: { items: true },
   });
   if (!order) notFound();
+
+  const canResume = order.status === 'pending' && razorpayConfigured();
+  const checkoutToken = canResume ? mintCheckoutToken(order.id) : null;
 
   return (
     <div>
@@ -89,11 +95,7 @@ export default async function AccountOrderDetailPage({ params }: Props) {
                   ? 'Awaiting payment'
                   : 'No Razorpay reference'}
             </p>
-            {order.status === 'pending' && (
-              <Link href="/checkout" className="mt-4 inline-block text-sm text-signal hover:underline">
-                Return to checkout
-              </Link>
-            )}
+            {canResume && checkoutToken && <ResumePaymentButton orderId={order.id} checkoutToken={checkoutToken} />}
           </div>
         </section>
       </div>

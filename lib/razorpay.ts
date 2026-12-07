@@ -48,5 +48,26 @@ export function verifyPaymentSignature(opts: {
   const keySecret = process.env.RAZORPAY_KEY_SECRET!;
   const body = `${opts.orderId}|${opts.paymentId}`;
   const expected = crypto.createHmac('sha256', keySecret).update(body).digest('hex');
-  return expected === opts.signature;
+  try {
+    const a = Buffer.from(opts.signature);
+    const b = Buffer.from(expected);
+    if (a.length !== b.length) return false;
+    return crypto.timingSafeEqual(a, b);
+  } catch {
+    return false;
+  }
+}
+
+export function verifyWebhookSignature(rawBody: string, signature: string | null) {
+  const secret = process.env.RAZORPAY_WEBHOOK_SECRET || process.env.RAZORPAY_KEY_SECRET;
+  if (!secret || !signature) return false;
+  const expected = crypto.createHmac('sha256', secret).update(rawBody).digest('hex');
+  try {
+    const a = Buffer.from(signature);
+    const b = Buffer.from(expected);
+    if (a.length !== b.length) return false;
+    return crypto.timingSafeEqual(a, b);
+  } catch {
+    return false;
+  }
 }

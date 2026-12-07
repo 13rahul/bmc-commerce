@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import prisma from '@/lib/db';
+import { isAdmin } from '@/lib/auth';
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
@@ -7,10 +8,18 @@ export async function GET(req: Request) {
   const category = searchParams.get('category');
   const collection = searchParams.get('collection');
   const featured = searchParams.get('featured');
+  const admin = await isAdmin();
+
+  // Public catalogue defaults to buyable + coming-soon; drafts/archived only for admin
+  const statusFilter = status
+    ? { status }
+    : admin
+      ? {}
+      : { status: { in: ['available', 'coming-soon'] } };
 
   const products = await prisma.product.findMany({
     where: {
-      ...(status ? { status } : {}),
+      ...statusFilter,
       ...(category ? { category } : {}),
       ...(collection ? { collectionId: collection } : {}),
       ...(featured === '1' ? { featured: true } : {}),

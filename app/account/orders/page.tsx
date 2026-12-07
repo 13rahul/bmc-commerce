@@ -3,16 +3,19 @@ import prisma from '@/lib/db';
 import { getSession } from '@/lib/auth';
 import { formatDate, inr, shortId } from '@/lib/format';
 import { StatusBadge } from '@/components/StatusBadge';
+import { backfillGuestOrders, customerOrderWhere } from '@/lib/orders-access';
 
 export const dynamic = 'force-dynamic';
 
 export default async function AccountOrdersPage() {
   const session = await getSession();
-  const email = session!.user!.email!;
+  const email = (session!.user!.email || '').toLowerCase().trim();
   const userId = session!.user!.id;
+  await backfillGuestOrders(userId, email);
+  const where = await customerOrderWhere(userId, email);
 
   const orders = await prisma.order.findMany({
-    where: { OR: [{ userId }, { email }] },
+    where,
     include: { items: true },
     orderBy: { createdAt: 'desc' },
   });
@@ -20,7 +23,7 @@ export default async function AccountOrdersPage() {
   return (
     <div>
       <h1 className="font-display text-3xl font-extrabold tracking-wide">Orders</h1>
-      <p className="mt-2 text-sm text-stone">Every order placed with this account or email.</p>
+      <p className="mt-2 text-sm text-stone">Orders placed while signed in, plus guest checkouts after you created this account.</p>
 
       {!orders.length ? (
         <div className="mt-8 border border-dashed border-white/15 p-8 text-center">

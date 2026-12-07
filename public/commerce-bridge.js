@@ -53,18 +53,22 @@ function renderCart() {
   const total = items.reduce((s, i) => s + i.price * i.qty, 0);
   sheet.innerHTML = `<header><h2 id="carth">Your cart</h2><button class="ibtn" data-close aria-label="Close cart"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
     <ul class="cart-list" style="list-style:none;display:flex;flex-direction:column;gap:14px;padding:8px 4px 20px;overflow:auto;flex:1">
-      ${items.map((i) => `<li style="display:flex;gap:12px;align-items:center">
-        ${i.image ? `<img src="${i.image}" alt="" width="56" height="56" style="object-fit:cover;border-radius:2px">` : ''}
+      ${items.map((i) => {
+        const vid = escapeAttr(i.variantId);
+        const img = safeUrl(i.image);
+        return `<li style="display:flex;gap:12px;align-items:center">
+        ${img ? `<img src="${escapeAttr(img)}" alt="" width="56" height="56" style="object-fit:cover;border-radius:2px">` : ''}
         <div style="flex:1;min-width:0"><b style="display:block;font-size:14px">${escapeHtml(i.name)}</b>
         <span class="mono" style="opacity:.7;font-size:11px">${escapeHtml(i.colour)} / ${escapeHtml(i.size)}</span>
         <div style="margin-top:6px;display:flex;gap:8px;align-items:center">
-          <button type="button" data-cart-dec="${i.variantId}" aria-label="Decrease" style="width:28px;height:28px;border:1px solid rgba(244,240,230,.25)">−</button>
-          <span>${i.qty}</span>
-          <button type="button" data-cart-inc="${i.variantId}" aria-label="Increase" style="width:28px;height:28px;border:1px solid rgba(244,240,230,.25)">+</button>
-          <button type="button" data-cart-rm="${i.variantId}" style="margin-left:auto;font-size:12px;opacity:.75">Remove</button>
+          <button type="button" data-cart-dec="${vid}" aria-label="Decrease" style="width:28px;height:28px;border:1px solid rgba(244,240,230,.25)">−</button>
+          <span>${Number(i.qty) || 0}</span>
+          <button type="button" data-cart-inc="${vid}" aria-label="Increase" style="width:28px;height:28px;border:1px solid rgba(244,240,230,.25)">+</button>
+          <button type="button" data-cart-rm="${vid}" style="margin-left:auto;font-size:12px;opacity:.75">Remove</button>
         </div></div>
         <span style="font-size:14px">${inr(i.price * i.qty)}</span>
-      </li>`).join('')}
+      </li>`;
+      }).join('')}
     </ul>
     <div style="border-top:1px solid rgba(244,240,230,.12);padding:16px 4px 8px">
       <p style="display:flex;justify-content:space-between;margin-bottom:12px"><span class="mono">Total</span><strong>${inr(total)}</strong></p>
@@ -74,6 +78,15 @@ function renderCart() {
 
 function escapeHtml(s) {
   return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function escapeAttr(s) {
+  return escapeHtml(s).replace(/`/g, '&#96;');
+}
+function safeUrl(u) {
+  const s = String(u || '');
+  if (!s) return '';
+  if (/^(https?:|\/|data:image\/)/i.test(s) && !/javascript:/i.test(s)) return s;
+  return '';
 }
 
 function addToCart({ variantId, productId, name, colour, size, price, image }) {
@@ -194,7 +207,7 @@ function hydrateQuickView() {
     const sizes = [...new Set((product.variants || []).filter((v) => v.price > 0).map((v) => v.size || 'One Size'))];
     const sizeSel = $('#qvSize');
     if (sizeSel) {
-      sizeSel.innerHTML = sizes.map((s) => `<option value="${s}">${s}</option>`).join('');
+      sizeSel.innerHTML = sizes.map((s) => `<option value="${escapeAttr(s)}">${escapeHtml(s)}</option>`).join('');
       sizeSel.hidden = sizes.length <= 1;
     }
     const colour = $('#qvSwName')?.textContent || product.variants?.[0]?.name;

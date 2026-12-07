@@ -4,12 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 3000",
-    "build": "prisma generate && prisma db push && tsx prisma/seed.ts && next build && node scripts/copy-prisma-standalone.mjs",
+    "build": "prisma generate && prisma db push && next build && node scripts/copy-prisma-standalone.mjs",
     "start": "next start",
     "lint": "next lint",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
+    "db:ensure-users": "tsx scripts/ensure-demo-users.ts",
     "db:seed:universe": "tsx prisma/seed-universe.ts",
     "db:setup": "prisma db push && tsx prisma/seed.ts && tsx prisma/seed-universe.ts",
     "postinstall": "prisma generate"

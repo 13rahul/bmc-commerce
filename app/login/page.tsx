@@ -4,6 +4,7 @@ import { FormEvent, Suspense, useState } from 'react';
 import { getSession, signIn } from 'next-auth/react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
+import { safeCallbackUrl } from '@/lib/safe-callback';
 
 function LoginForm() {
   const router = useRouter();
@@ -17,7 +18,7 @@ function LoginForm() {
     e.preventDefault();
     setLoading(true);
     setError('');
-    const res = await signIn('credentials', { email, password, redirect: false });
+    const res = await signIn('credentials', { email: email.toLowerCase().trim(), password, redirect: false });
     if (res?.error) {
       setLoading(false);
       setError('Invalid email or password');
@@ -25,11 +26,9 @@ function LoginForm() {
     }
 
     const session = await getSession();
-    const callback = params.get('callbackUrl');
     const role = (session?.user as { role?: string } | undefined)?.role;
-    const dest =
-      callback ||
-      (role === 'admin' ? '/admin' : '/account');
+    const fallback = role === 'admin' ? '/admin' : '/account';
+    const dest = safeCallbackUrl(params.get('callbackUrl'), fallback);
     router.push(dest);
     router.refresh();
   }

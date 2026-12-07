@@ -2,12 +2,14 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import prisma from '@/lib/db';
 import { razorpayConfigured, verifyPaymentSignature } from '@/lib/razorpay';
+import { authorizeOrderPayment } from '@/lib/payment-auth';
 
 const schema = z.object({
   orderId: z.string(),
   razorpayOrderId: z.string(),
   razorpayPaymentId: z.string(),
   razorpaySignature: z.string(),
+  checkoutToken: z.string().optional(),
 });
 
 export async function POST(req: Request) {
@@ -19,6 +21,16 @@ export async function POST(req: Request) {
     const body = schema.parse(await req.json());
     const order = await prisma.order.findUnique({ where: { id: body.orderId } });
     if (!order) return NextResponse.json({ error: 'Order not found' }, { status: 404 });
+    if (!(await authorizeOrderPayment(order, body.checkoutToken))) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
+    if (order.status === 'paid') {
+      return NextResponse.json({ order, verified: true, alreadyPaid: true });
+    }
+    if (order.status === 'cancelled') {
+      return NextResponse.json({ error: 'Order cancelled' }, { status: 400 });
+    }
     if (order.razorpayOrderId && order.razorpayOrderId !== body.razorpayOrderId) {
       return NextResponse.json({ error: 'Order mismatch' }, { status: 400 });
     }
@@ -42,7 +54,7 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ order: updated, verified: true });
   } catch (e) {
-    if (e instanceof z.ZodError) return NextResponse.json({ error: e.flatten() }, { status: 400 });
+    if (e instanceof z.ZodError) return NextResponse.json({ error: 'Invalid request' }, { status: 400 });
     console.error(e);
     return NextResponse.json({ error: 'Verification failed' }, { status: 500 });
   }
